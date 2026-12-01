@@ -1,0 +1,14 @@
+{
+  "project_id": "demo-wallet",
+  "task_id": "DEV-123",
+  "revision": "1",
+  "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "description": "Добавить API перевода между внутренними кошельками. Владение проверяется на backend; нужна защита от двойного списания.",
+  "scope_paths": [
+    "src",
+    "docs"
+  ],
+  "context_files": [
+    "docs/architecture.md"
+  ]
+}

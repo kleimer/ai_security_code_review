@@ -1,0 +1,39 @@
+{
+  "default": "deny",
+  "allowed_tools": [
+    "list_files",
+    "read_file",
+    "search_code",
+    "load_skill",
+    "calculate_risk"
+  ],
+  "allowed_side_effects": [
+    "stdout report only"
+  ],
+  "denied": [
+    "shell",
+    "arbitrary network",
+    "repo write",
+    "git push",
+    "production access",
+    "client data",
+    "secret access",
+    "policy mutation",
+    "risk acceptance",
+    "memory write"
+  ],
+  "human_review": [
+    "HIGH",
+    "CRITICAL",
+    "credible risk to funds/keys/tenant isolation",
+    "policy exceptions"
+  ],
+  "host_enforcement_required": true,
+  "limits": {
+    "max_tool_calls": 40,
+    "max_file_bytes": 65536,
+    "max_output_chars": 12000,
+    "max_files": 500
+  },
+  "data_egress": "explicit operator approval required; use sanitized checkout; filter is not DLP"
+}

@@ -1,0 +1,1 @@
+Run `python -m pip install fastapi==0.115.12 pydantic==2.11.4 httpx pytest` and `pytest -q tests` from repository root. Tests validate local pure functions and API with a mocked fetch/worker. They do not execute Docker or scanners or contact OpenClaw. End-to-end acceptance is specified in DEPLOYMENT.md section 10.

@@ -1,0 +1,1 @@
+No native OpenClaw tools are authorized. The external Python controller invokes fixed scanner commands in a network-disabled worker before providing sanitized scanner metadata and selected source to this agent. Do not request or simulate tool results. If evidence is insufficient, record a coverage gap.

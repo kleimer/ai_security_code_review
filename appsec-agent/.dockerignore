@@ -1,0 +1,7 @@
+.env
+keys/
+data/
+config/repositories.json
+.git
+__pycache__/
+.pytest_cache/

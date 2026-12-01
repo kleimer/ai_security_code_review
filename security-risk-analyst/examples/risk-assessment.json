@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "demo-wallet",
+  "task_id": "DEV-123",
+  "revision": "1",
+  "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "confidence": "MEDIUM",
+  "missing_information": [],
+  "assumptions": [
+    "Синтетический пример; архитектура пока не реализована."
+  ],
+  "affected_assets": [
+    "Средства клиентов",
+    "Целостность балансов"
+  ],
+  "affected_components": [
+    "Wallet API",
+    "Ledger"
+  ],
+  "trust_boundaries": [
+    "Client → API",
+    "API → ledger"
+  ],
+  "risks": [
+    {
+      "id": "RISK-001",
+      "asset": "Средства клиентов",
+      "scenario": "Параллельные запросы могут списать больше доступного баланса.",
+      "impact_description": "Потеря целостности баланса и средств.",
+      "existing_controls": [],
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "CRITICAL",
+      "confidence": "MEDIUM",
+      "evidence": [
+        {
+          "source": "docs/architecture.md:3",
+          "detail": "Транзакционный контроль еще не реализован."
+        }
+      ],
+      "assumptions": [
+        "API будет доступно авторизованным клиентам."
+      ],
+      "recommended_direction": "Атомарная проверка и списание, идемпотентность.",
+      "escalation_required": true
+    }
+  ],
+  "abuse_cases": [
+    "Два конкурентных запроса с одним исходным балансом."
+  ],
+  "decision": "SECURITY_REVIEW_REQUIRED"
+}

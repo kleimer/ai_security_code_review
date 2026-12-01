@@ -1,0 +1,8 @@
+.env
+keys/
+data/
+config/repositories.json
+config/openclaw.json
+config/rules/*.yaml
+__pycache__/
+.pytest_cache/

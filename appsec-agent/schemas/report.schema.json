@@ -1,0 +1,8 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["schema_version","job_id","repository","commit_sha","target_environment","snapshot","scanners","ai_review","findings","candidate_counts","status","recommendation"],
+  "properties":{
+    "schema_version":{"const":"1.0"},"job_id":{"type":"string","pattern":"^[a-f0-9]{32}$"},"repository":{"type":"string"},"commit_sha":{"type":"string","pattern":"^[a-f0-9]{40}$"},"target_environment":{"enum":["stage","production"]},"snapshot":{"type":"object"},"scanners":{"type":"array"},"ai_review":{"type":"object"},"findings":{"type":"array","items":{"type":"object","required":["scanner","path","line","severity","title","status"],"properties":{"severity":{"enum":["CRITICAL","HIGH","MEDIUM","LOW","UNKNOWN"]},"status":{"const":"candidate"},"line":{"type":"integer","minimum":0}}}},"candidate_counts":{"type":"object"},"status":{"enum":["completed","partial"]},"recommendation":{"const":"REVIEW_REQUIRED"}
+  }
+}

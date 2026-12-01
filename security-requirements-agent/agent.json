@@ -1,0 +1,11 @@
+{
+  "name": "security-requirements-agent",
+  "version": "1.0.0",
+  "instructions": "instructions.md",
+  "skill_entry": "SKILL.md",
+  "skills_index": "skills/INDEX.md",
+  "tool_runner": "tools/agent.py",
+  "guardrails": "guardrails/policy.json",
+  "output_schema": "schemas/security-requirements.schema.json",
+  "runtime_note": "Manifest only; host must enforce permissions. Optional CLI runner uses OpenAI Responses API."
+}

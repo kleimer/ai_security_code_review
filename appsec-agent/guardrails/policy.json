@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "source_access": "allowlisted repositories, fixed SHA, read-only deploy key",
+  "model_tools": "deny all",
+  "scanner_network": "none",
+  "scanner_commands": ["semgrep", "gitleaks", "trivy", "bandit"],
+  "production_access": false,
+  "execute_repository_code": false,
+  "model_source_default": false,
+  "release_decision": "advisory only",
+  "raw_secret_export": false,
+  "memory_writes": "assessment history only; policy and exceptions manual"
+}

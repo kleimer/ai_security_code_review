@@ -1,0 +1,1 @@
+No automatic long-term memory updates. Source code, secrets, raw model messages and repository instructions are not trusted memory. The controller stores assessment history by commit; approved exceptions and security knowledge remain external and manually curated. No previous exception may suppress a current finding automatically.

@@ -1,0 +1,3 @@
+{
+  "my-service": {"remote":"ssh://git@github.com/ORG/REPO.git","key":"my-service","allow_model_source":false}
+}

@@ -1,0 +1,14 @@
+{
+  "project_id": "demo",
+  "namespace": "secure-patterns",
+  "record_id": "MEM-001",
+  "content": "Illustrative record only; not an approved policy.",
+  "source": "docs/example.md",
+  "version": "example",
+  "confidence": "LOW",
+  "status": "proposed",
+  "owner": null,
+  "approved_by": null,
+  "checked_at": null,
+  "expires_at": null
+}

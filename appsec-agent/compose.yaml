@@ -1,0 +1,76 @@
+name: independent-appsec
+x-harden: &harden
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  init: true
+  pids_limit: 256
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: '10m', max-file: '3'}
+services:
+  api:
+    <<: *harden
+    build: {context: ., dockerfile: Dockerfile.api}
+    environment:
+      APPSEC_API_TOKEN: ${APPSEC_API_TOKEN:?required}
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN:?required}
+      AI_MAX_BATCHES: ${AI_MAX_BATCHES:-100}
+      AI_TIMEOUT: ${AI_TIMEOUT:-180}
+      MAX_QUEUE: ${MAX_QUEUE:-5}
+      MAX_SOURCE_BYTES: ${MAX_SOURCE_BYTES:-104857600}
+    ports: ['127.0.0.1:8080:8080']
+    networks: [backend]
+    mem_limit: 2g
+    cpus: 2
+    tmpfs: ['/tmp:rw,nosuid,nodev,noexec,size=1g,mode=1777']
+    volumes:
+      - ./data/state:/state
+      - ./data/snapshots:/snapshots
+      - ./data/scans:/scan-results:ro
+      - ./config/repositories.json:/config/repositories.json:ro
+      - ./keys:/keys:ro
+      - ./workspace:/agent-config:ro
+  scanner:
+    <<: *harden
+    build:
+      context: .
+      dockerfile: Dockerfile.scanner
+      args:
+        GITLEAKS_IMAGE: ${GITLEAKS_IMAGE:-ghcr.io/gitleaks/gitleaks:v8.24.2}
+        TRIVY_IMAGE: ${TRIVY_IMAGE:-ghcr.io/aquasecurity/trivy:0.76.2}
+        SEMGREP_VERSION: ${SEMGREP_VERSION:-1.125.0}
+        BANDIT_VERSION: ${BANDIT_VERSION:-1.8.3}
+    network_mode: none
+    mem_limit: 6g
+    cpus: 4
+    tmpfs: ['/tmp:rw,nosuid,nodev,size=2g,mode=1777']
+    volumes:
+      - ./data/snapshots:/snapshots:ro
+      - ./data/scans:/scan-results
+      - ./data/trivy:/db
+      - ./config/scanners:/policy:ro
+      - ./config/rules:/rules:ro
+  openclaw:
+    <<: *harden
+    image: ${OPENCLAW_IMAGE:?set reviewed OpenClaw tag or digest}
+    user: '1000:1000'
+    entrypoint: ['node','dist/index.js']
+    command: ['gateway','--bind','lan','--port','18789']
+    environment:
+      HOME: /home/node
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN:?required}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENCLAW_CONFIG_PATH: /config/openclaw.json
+      OPENCLAW_CONFIG_READONLY: '1'
+    networks: [backend]
+    mem_limit: 2g
+    cpus: 2
+    tmpfs: ['/tmp:rw,nosuid,nodev,noexec,size=512m,mode=1777']
+    volumes:
+      - ./data/openclaw:/home/node/.openclaw
+      - ./workspace:/workspace:ro
+      - ./config/openclaw.json:/config/openclaw.json:ro
+networks:
+  backend: {}

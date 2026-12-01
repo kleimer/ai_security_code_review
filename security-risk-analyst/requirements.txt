@@ -1,0 +1,2 @@
+jsonschema>=4.23,<5
+# Optional API runner: install requirements-api.txt as well.

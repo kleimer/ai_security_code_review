@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "project_id": "demo-wallet",
+  "task_id": "DEV-123",
+  "revision": "1",
+  "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "confidence": "MEDIUM",
+  "missing_information": [],
+  "assumptions": [
+    "Требуется одобрение владельца риска и AppSec."
+  ],
+  "risk_assessment_sha256": "850f976e2a5373aec9febba38f165cf587fef9bdc5b002b9ba52753318eecbc2",
+  "requirements": [
+    {
+      "id": "SEC-001",
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "policy_refs": [],
+      "priority": "MANDATORY",
+      "requirement": "Проверка баланса и списание выполняются атомарно; повтор запроса не списывает средства дважды.",
+      "implementation_guidance": "Использовать транзакционный ledger и уникальный ключ идемпотентности в пределах субъекта и операции.",
+      "acceptance_criteria": [
+        "Суммарное списание не превышает доступный баланс.",
+        "Повтор одного запроса не создает повторное списание."
+      ],
+      "tests": [
+        {
+          "id": "TEST-001",
+          "scenario": "Два параллельных запроса на списание 80 из баланса 100.",
+          "expected": "Только один запрос списывает средства; остаток 20.",
+          "method": "INTEGRATION"
+        },
+        {
+          "id": "TEST-002",
+          "scenario": "Повтор запроса с тем же ключом.",
+          "expected": "Один финансовый эффект.",
+          "method": "INTEGRATION"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "RISK-001",
+          "detail": "Требование снижает риск конкурентного списания."
+        }
+      ]
+    }
+  ],
+  "security_invariants": [
+    "Баланс не может стать отрицательным вследствие перевода."
+  ],
+  "prohibited_implementations": [
+    "Раздельная проверка баланса и списание без транзакционной защиты."
+  ],
+  "uncovered_risk_ids": [],
+  "decision": "SECURITY_REVIEW_REQUIRED"
+}
