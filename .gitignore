@@ -1,0 +1,15 @@
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.env
+**/.env.*
+!**/.env.example
+**/keys/
+**/data/
+**/config/repositories.json
+**/config/openclaw.json
+**/config/rules/*.pending
+**/reports/
+**/snapshots/
+**/*.pem
+**/*.key
