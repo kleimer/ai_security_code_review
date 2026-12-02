@@ -63,3 +63,12 @@ def test_api_contract(tmp_path,monkeypatch):
             if z['status'] in ('partial','completed','failed'): break
             time.sleep(.1)
         assert z['status']=='partial';report=c.get(f'/v1/scans/{j}/report',headers=h).json();assert report['commit_sha']=='c'*40 and report['recommendation']=='REVIEW_REQUIRED'
+
+
+def test_financial_skill_loaded(monkeypatch):
+    import review as review_module
+    monkeypatch.setattr(review_module, 'AGENT_CONFIG', Path(__file__).resolve().parents[1] / 'workspace')
+    skills = review_module.selected_skills([])
+    content = skills['financial-security-review']
+    assert all(f'FIN-{i:02d}' in content for i in range(1, 13))
+    assert 'coverage_notes' in content

@@ -13,7 +13,7 @@
 - `authorization-security` — Проверь серверную авторизацию каждой операции и ресурса, tenant scoping, role/ownership, deny by default, изменение ролей, доступ к чужим объектам.
 - `authentication-security` — Проверь сессии, expiry, issuer/audience/signature, MFA где нужно, revoke, recovery, brute force, cookie settings и отсутствие токенов в логах.
 - `api-security` — Проверь schema validation, размер запросов, rate limits, SSRF при внешних URL, webhook authentication/replay, CORS/CSRF при релевантности.
-- `financial-security` — Проверь ownership, approval, точные единицы и округление, atomic debit/credit, ledger invariants, idempotency, replay, concurrent requests, reconciliation, audit; эскалируй риск средствам.
+- `financial-security` — FIN-01–12: обязательная загрузка при изменениях финансовой логики; платежи, точность, ledger, concurrency, crypto, trading, reconciliation.
 - `cryptography-security` — Проверь стандартные библиотеки, алгоритмы, lifecycle ключей, nonce, rotation, access isolation, signature verification. Не предлагай самописные примитивы.
 - `data-security` — Проверь классификацию данных, минимизацию, изоляцию, шифрование, retention, доступ к логам и экспортам. Не запрашивай реальные PII или секреты.
 - `database-security` — Проверь параметризацию запросов, tenant isolation, транзакции, ограничения целостности, миграции, доступы и резервное восстановление.

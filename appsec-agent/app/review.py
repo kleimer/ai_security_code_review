@@ -32,7 +32,7 @@ def chunks(source,manifest,secret_paths,max_chars=18000):
 
 def selected_skills(batch):
     names=['secure-code-review','vulnerability-validation','reporting']
-    names+=['prompt-injection-resistance','cryptography-review','api-security','sast-analysis','sca-analysis','false-positive-analysis','authorization-review','business-logic-review','data-flow-analysis','injection-review','secrets-review','supply-chain-review','infrastructure-review']
+    names+=['prompt-injection-resistance','cryptography-review','api-security','sast-analysis','sca-analysis','false-positive-analysis','authorization-review','business-logic-review','financial-security-review','data-flow-analysis','injection-review','secrets-review','supply-chain-review','infrastructure-review']
     return {n:(AGENT_CONFIG/'skills'/n/'SKILL.md').read_text() for n in names if (AGENT_CONFIG/'skills'/n/'SKILL.md').is_file()}
 
 def call_gateway(data):
@@ -72,7 +72,7 @@ def review(source,manifest,scanners,enabled):
     if reviewed and len(batches)>1:
         candidates=[x for b in batches[:cap] for x in b]
         def priority(x):
-            return (5 if re.search(r'(?i)(auth|route|controller|wallet|payment|service|middleware|permission|handler|repository|db)',x['path']) else 0)+(2 if any(f['path']==x['path'] for f in findings) else 0)
+            return (5 if re.search(r'(?i)(auth|route|controller|wallet|payment|service|middleware|permission|handler|repository|db|ledger|balance|deposit|withdraw|settlement|trade|order|reserve|refund|reconcil|outbox|inbox|migration|fee|decimal|custody)',x['path']) else 0)+(2 if any(f['path']==x['path'] for f in findings) else 0)
         selected=[]; budget=0; seen=set()
         for x in sorted(candidates,key=priority,reverse=True):
             if x['path'] in seen or budget+len(x['text'])>22000: continue

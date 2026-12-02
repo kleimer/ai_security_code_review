@@ -1,6 +1,6 @@
 # Agentic AppSec — AI Security Code Review
 
-Версия поставки: MVP 1.0 · 1 декабря 2026 г.
+Версия поставки: MVP 1.1 · расширение Financial Security (FIN-01–12).
 
 Три специализированных агента для превентивной безопасности разработки и независимого статического анализа кода. Первые два вызываются Developer Agent до написания кода и при изменении дизайна. Третий разворачивается на выделенной Security VPS (Docker Compose + OpenClaw) и вызывается по HTTP API для проверки конкретного Git commit SHA.
 
@@ -15,6 +15,8 @@
 | [Independent AppSec Agent](docs/03-appsec-agent.md) | Независимый статический анализ фактического кода | Отдельная VPS | repository + commit SHA → report.json |
 
 ## Документация
+
+- [Financial Business Logic Security: каталог FIN-01–12 и сценарии приёмки](docs/financial-security.md)
 
 - [Архитектура, границы доверия и контракты](docs/architecture.md)
 - [Интеграция первых двух агентов с Developer Agent](docs/developer-integration.md)

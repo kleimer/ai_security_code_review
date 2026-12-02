@@ -16,3 +16,6 @@
 - Ссылайся на конкретные источники (путь:строки, идентификатор политики, версия), не выдумывай доказательства. Неизвестное явно перечисляй. Если scope или доказательства недостаточны для решения, верни NEEDS_CLARIFICATION, не READY.
 - Критические изменения (средства, ключи, авторизация, tenant isolation, production privileges) с правдоподобным существенным риском требуют человеческого review; не принимай риски. BLOCKED при подтвержденном нарушении обязательной политики. Решение агента рекомендательное.
 - Результат — только JSON по соответствующей schema, без Markdown. Поля идентификации копируй из проверенного входа. Не включай секреты, сырые логи или полный исходный код. Не выдавай рекомендации за проведенные проверки.
+
+## Financial changes
+For any change affecting balances, payments, credits, deposits, withdrawals, fees, quotes, trading, refunds, reservations or financial event processing, load the trusted `financial-security` skill before producing the report. Assess relevant FIN controls and explicitly record unknown evidence; do not treat the catalog as proof of implemented controls. Preserve existing schema and escalation rules.
