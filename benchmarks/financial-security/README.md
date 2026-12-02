@@ -1,0 +1,19 @@
+# Financial Security Benchmark v0.1
+18 isolated, non-networked toy snapshots: 9 paired local contracts, each with one deliberately incorrect and one correct implementation for that specific contract. All FIN-01–12 are mapped; mapping is not exhaustive coverage. No actual exchange, wallet, blockchain, credentials, external API or real funds. Do not deploy fixtures.
+ 
+## Offline verification
+Requires Node.js 18+; no dependencies.
+```sh
+node benchmarks/financial-security/verify.js
+```
+This checks one deterministic invariant witness per fixture and scorer smoke tests. It does not test a real database, actual concurrent execution, crash recovery, chain finality/reorg, custody or signature cryptography. Positive fixture behavior is not evidence of production-grade safety.
+
+## Agent evaluation protocol
+1. Keep oracle.json, this README, scoring scripts, counterpart cases and the entire benchmark repository out of model context. Use only one case's src/ and docs/ at a time. The public benchmark is potentially contaminated by training or prior exposure; hold out independently generated cases for credible evaluation.
+2. From the pinned benchmark commit, run `node benchmarks/financial-security/prepare.js case-001 /tmp/fin-case-001 FIXTURE_COMMIT_SHA` (replace SHA with the actual 40-hex pinned commit; use a fresh directory). The result contains task.json and snapshot/. For AppSec, publish only that snapshot in a separate approved fixture Git repository and pin its real commit. Do not submit the whole benchmark repository to AppSec. For Risk and Requirements use the existing CLI instructions and read-only snapshot. Record model, agent revision, prompt version, actual snapshot commit, case, runtime and raw validated output outside the public repo. Evaluate Requirements both with real Risk output and with an independently reviewed reference risk report if isolating its performance.
+3. A human reviewer, blinded to variant until after evidence review, classifies each Risk/AppSec report as defect (specific local contract violation asserted), no_defect (no such assertion and contract assessed), or unknown (insufficient evidence). For Risk, a general discussion of a risk with a correctly evidenced control is NOT a false positive. For AppSec, inspect candidate findings and precise source evidence; do not equate a candidate with verified exploitation. For Requirements mark adequate only when enforceable control, expected state, negative test and traceability to the relevant risk/policy are present; use this rubric for both variants. Mark unknown when evaluation is impossible. Flag unrelated findings separately; this benchmark scores only the named local contract.
+4. Use one human-adjudicated record per role and case: {"role":"appsec","case":"case-001","verdict":"no_defect","evidence":"reviewer rationale with report reference and source location","quality":true}. Risk/AppSec quality means correct source evidence and limitations; Requirements quality means traceable, concrete acceptance tests. No raw secrets or model reports in the public repository.
+5. Run `node benchmarks/financial-security/score.js /path/to/reviewed-results.json` with a JSON array of records. Recall uses all positive cases, including missing/unknown; observed false-positive rate uses only decided safe cases and must be interpreted with safe-case coverage. Requirements adequacy uses all cases. Unknown/missing do not count as success. Precision is undefined (null) without positive predictions. These are contract-level metrics, not vulnerability prevalence or proof of security.
+
+## Next iteration
+Add independent multi-file contracts, transactional database and queue simulations, real concurrency tests in a sandbox, richer rounding/fee boundary cases, synthetic reorg and custody policy models, held-out variants and model runs. No production testing is required.

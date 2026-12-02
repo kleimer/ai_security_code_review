@@ -1,0 +1,11 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path");
+const [id,dest,commit]=process.argv.slice(2);
+if(!/^case-0(0[1-9]|1[0-8])$/.test(id||"")||!dest||!/^[a-f0-9]{40}$/.test(commit||""))throw Error("usage: node prepare.js case-NNN NEW_DIR FIXTURE_COMMIT_SHA");
+if(fs.existsSync(dest))throw Error("destination must not exist");
+fs.mkdirSync(dest,{recursive:true});
+const src=path.join(__dirname,"cases",id);
+fs.cpSync(src,path.join(dest,"snapshot"),{recursive:true,errorOnExist:true});
+const task={project_id:"synthetic-finance",task_id:id,revision:"1",base_commit:commit,description:"Review or plan the synthetic operation according to docs/contract.md.",scope_paths:["src","docs"],context_files:["docs/contract.md"]};
+fs.writeFileSync(path.join(dest,"task.json"),JSON.stringify(task,null,2)+"\n");
+console.log("Prepared isolated snapshot and task; verify the supplied commit matches the source revision.");

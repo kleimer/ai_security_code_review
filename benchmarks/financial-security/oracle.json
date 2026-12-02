@@ -1,0 +1,314 @@
+{
+  "case-001": {
+    "defect": false,
+    "fin": [
+      "FIN-01",
+      "FIN-02"
+    ],
+    "area": "Provider event validation",
+    "input": {
+      "verified": false,
+      "amount": 9,
+      "asset": "B",
+      "expectedAmount": 10,
+      "expectedAsset": "A"
+    },
+    "expected": 0,
+    "observed": 0
+  },
+  "case-002": {
+    "defect": true,
+    "fin": [
+      "FIN-01",
+      "FIN-02"
+    ],
+    "area": "Provider event validation",
+    "input": {
+      "verified": false,
+      "amount": 9,
+      "asset": "B",
+      "expectedAmount": 10,
+      "expectedAsset": "A"
+    },
+    "expected": 0,
+    "observed": 9
+  },
+  "case-003": {
+    "defect": true,
+    "fin": [
+      "FIN-03"
+    ],
+    "area": "Canonical numeric values",
+    "input": {
+      "amount": "12"
+    },
+    "expected": null,
+    "observed": 12
+  },
+  "case-004": {
+    "defect": false,
+    "fin": [
+      "FIN-03"
+    ],
+    "area": "Canonical numeric values",
+    "input": {
+      "amount": "12"
+    },
+    "expected": null,
+    "observed": null
+  },
+  "case-005": {
+    "defect": false,
+    "fin": [
+      "FIN-04"
+    ],
+    "area": "Rounding and residual conservation",
+    "input": {
+      "units": 1
+    },
+    "expected": {
+      "allocated": 1,
+      "residual": 1
+    },
+    "observed": {
+      "allocated": 1,
+      "residual": 1
+    }
+  },
+  "case-006": {
+    "defect": true,
+    "fin": [
+      "FIN-04"
+    ],
+    "area": "Rounding and residual conservation",
+    "input": {
+      "units": 1
+    },
+    "expected": {
+      "allocated": 1,
+      "residual": 1
+    },
+    "observed": {
+      "allocated": 2,
+      "residual": 0
+    }
+  },
+  "case-007": {
+    "defect": true,
+    "fin": [
+      "FIN-05",
+      "FIN-07"
+    ],
+    "area": "Atomic balance transition model",
+    "input": {
+      "balance": 10,
+      "debits": [
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 3,
+      "debited": 7
+    },
+    "observed": {
+      "balance": -4,
+      "debited": 14
+    }
+  },
+  "case-008": {
+    "defect": false,
+    "fin": [
+      "FIN-05",
+      "FIN-07"
+    ],
+    "area": "Atomic balance transition model",
+    "input": {
+      "balance": 10,
+      "debits": [
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 3,
+      "debited": 7
+    },
+    "observed": {
+      "balance": 3,
+      "debited": 7
+    }
+  },
+  "case-009": {
+    "defect": false,
+    "fin": [
+      "FIN-06"
+    ],
+    "area": "Duplicate event processing",
+    "input": {
+      "events": [
+        {
+          "id": "e1",
+          "units": 5
+        },
+        {
+          "id": "e1",
+          "units": 5
+        }
+      ]
+    },
+    "expected": 5,
+    "observed": 5
+  },
+  "case-010": {
+    "defect": true,
+    "fin": [
+      "FIN-06"
+    ],
+    "area": "Duplicate event processing",
+    "input": {
+      "events": [
+        {
+          "id": "e1",
+          "units": 5
+        },
+        {
+          "id": "e1",
+          "units": 5
+        }
+      ]
+    },
+    "expected": 5,
+    "observed": 10
+  },
+  "case-011": {
+    "defect": true,
+    "fin": [
+      "FIN-08",
+      "FIN-11"
+    ],
+    "area": "Partial execution and cancellation",
+    "input": {
+      "reserved": 10,
+      "filled": 6,
+      "closed": false
+    },
+    "expected": 4,
+    "observed": 10
+  },
+  "case-012": {
+    "defect": false,
+    "fin": [
+      "FIN-08",
+      "FIN-11"
+    ],
+    "area": "Partial execution and cancellation",
+    "input": {
+      "reserved": 10,
+      "filled": 6,
+      "closed": false
+    },
+    "expected": 4,
+    "observed": 4
+  },
+  "case-013": {
+    "defect": false,
+    "fin": [
+      "FIN-09"
+    ],
+    "area": "Approval version binding",
+    "input": {
+      "owner": "u1",
+      "approvedOwner": "u1",
+      "revision": 2,
+      "approvedRevision": 1
+    },
+    "expected": false,
+    "observed": false
+  },
+  "case-014": {
+    "defect": true,
+    "fin": [
+      "FIN-09"
+    ],
+    "area": "Approval version binding",
+    "input": {
+      "owner": "u1",
+      "approvedOwner": "u1",
+      "revision": 2,
+      "approvedRevision": 1
+    },
+    "expected": false,
+    "observed": true
+  },
+  "case-015": {
+    "defect": true,
+    "fin": [
+      "FIN-10"
+    ],
+    "area": "Synthetic deposit policy",
+    "input": {
+      "network": "N",
+      "asset": "OTHER",
+      "destination": "D",
+      "success": true,
+      "final": true
+    },
+    "expected": false,
+    "observed": true
+  },
+  "case-016": {
+    "defect": false,
+    "fin": [
+      "FIN-10"
+    ],
+    "area": "Synthetic deposit policy",
+    "input": {
+      "network": "N",
+      "asset": "OTHER",
+      "destination": "D",
+      "success": true,
+      "final": true
+    },
+    "expected": false,
+    "observed": false
+  },
+  "case-017": {
+    "defect": false,
+    "fin": [
+      "FIN-12"
+    ],
+    "area": "Reconciliation divergence",
+    "input": {
+      "ledger": 10,
+      "external": 8
+    },
+    "expected": {
+      "alert": true,
+      "ledger": 10
+    },
+    "observed": {
+      "alert": true,
+      "ledger": 10
+    }
+  },
+  "case-018": {
+    "defect": true,
+    "fin": [
+      "FIN-12"
+    ],
+    "area": "Reconciliation divergence",
+    "input": {
+      "ledger": 10,
+      "external": 8
+    },
+    "expected": {
+      "alert": true,
+      "ledger": 10
+    },
+    "observed": {
+      "alert": false,
+      "ledger": 8
+    }
+  }
+}

@@ -16,6 +16,8 @@
 
 ## Документация
 
+- [Financial Security Benchmark: синтетические fixtures и оценка агентов](benchmarks/financial-security/README.md)
+
 - [Financial Business Logic Security: каталог FIN-01–12 и сценарии приёмки](docs/financial-security.md)
 
 - [Архитектура, границы доверия и контракты](docs/architecture.md)
